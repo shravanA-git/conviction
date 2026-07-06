@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="top">
               <Link href="/">Pitches</Link>
+              <Link href="/new">+ New Pitch</Link>
               <Link href="/methodology">Methodology</Link>
               <a href="https://github.com/shravanA-git/conviction" target="_blank" rel="noopener noreferrer">
                 GitHub
