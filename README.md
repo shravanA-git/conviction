@@ -1,6 +1,6 @@
 # 📌 Conviction
 
-**Live site (nothing to install): deployed on Vercel, link in the repo description.**
+**Live site (nothing to install): https://conviction-woad.vercel.app**
 
 ## What is this?
 
@@ -16,6 +16,26 @@ Each pitch is written like a professional research note:
 - **Valuation from three angles**: comparable multiples, bear / base / bull targets, and an
   **interactive DCF calculator** where readers can change assumptions (growth, margins, WACC)
   and watch the implied value and sensitivity grid update live
+
+## How it works
+
+The core idea is **accountability by construction**: there is no admin panel and no database to
+edit, so a pitch cannot be quietly changed after the market moves. A pitch is a plain data object
+committed to git; the commit is the timestamp; everything downstream is derived from it.
+
+```mermaid
+flowchart LR
+    A["Write pitch<br/>lib/pitches.ts"] --> B["git commit<br/>= locked pitch date"]
+    B --> C["Deploy on Vercel"]
+    C --> D["Live tracking<br/>vs S&P 500"]
+    D --> E["Yahoo Finance API<br/>(Stooq fallback),<br/>cached 1 hour"]
+    C --> F["Interactive DCF<br/>WACC × terminal-growth<br/>sensitivity grid"]
+    E --> G["Return since pitch date,<br/>winners & losers both shown"]
+```
+
+Price data is fetched at request time from free public endpoints and cached for an hour; the DCF
+and its sensitivity grid are computed client-side in plain TypeScript (no LLM, no backend model),
+so anyone can read the exact math in [`lib/`](lib/).
 
 ## Run it locally
 
