@@ -2,6 +2,8 @@
 
 **Live site (nothing to install): https://conviction-woad.vercel.app**
 
+![A Conviction research note with entry price and return tracked against SPY](docs/pitch.png)
+
 ## What is this?
 
 Conviction is my equity research notebook with a twist: every stock pitch is timestamped and
